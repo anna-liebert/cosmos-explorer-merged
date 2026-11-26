@@ -1,0 +1,37 @@
+/* Cosmos Explorer — global styles (fonts, keyframes, custom form controls) */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+html, body, #root { height: 100%; margin: 0; }
+* { box-sizing: border-box; }
+
+.cx-root { font-family: 'Inter', sans-serif; background: #05070D; color: #EDEFF4; }
+.cx-display { font-family: 'Space Grotesk', sans-serif; }
+.cx-mono { font-family: 'JetBrains Mono', monospace; }
+.cx-scrollbar::-webkit-scrollbar { width: 6px; }
+.cx-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.cx-scrollbar::-webkit-scrollbar-thumb { background: #28324A; border-radius: 4px; }
+
+@keyframes cx-spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes cx-spin-slow-rev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes cx-pulse-glow { 0%,100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 0.85; transform: scale(1.06); } }
+@keyframes cx-fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cx-twinkle { 0%,100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes cx-flash-in { from { opacity: 0; } to { opacity: 1; } }
+
+.cx-btn { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease; }
+.cx-btn:active { transform: scale(0.96); }
+.cx-btn:focus-visible, .cx-select:focus-visible, .cx-range:focus-visible, .cx-option:focus-visible, .cx-number-input:focus-visible {
+  outline: 2px solid #69E8DA; outline-offset: 2px;
+}
+
+.cx-range { -webkit-appearance: none; appearance: none; height: 3px; background: #28324A; border-radius: 2px; }
+.cx-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 13px; height: 13px; border-radius: 50%;
+  background: #E8B86D; cursor: pointer; border: 2px solid #0D1220; box-shadow: 0 0 0 1px rgba(232,184,109,0.35); }
+.cx-range::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: #E8B86D; cursor: pointer; border: 2px solid #0D1220; }
+
+.cx-number-input::-webkit-outer-spin-button, .cx-number-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.cx-number-input { -moz-appearance: textfield; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-reduce-motion, .cx-reduce-motion * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
